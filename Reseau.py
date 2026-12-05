@@ -16,17 +16,20 @@ class Reseau:
         else:
             self.noeud_entree = -1
 
-    def ajouter_noeud(self, n: int, coords: tuple[int, int]):
-        if n >= 0:
+    def ajouter_noeud(self, n: int, coords: tuple[int, int]) -> None:
+        if isinstance(n, int) and n >= 0 and n not in self.noeuds:
             self.noeuds[n] = coords
 
     def ajouter_arc(self, n1: int, n2: int) -> None:
-        if n1 > n2:
-            tmp = n2
-            n2 = n1
-            n1 = tmp
-        if n1 not in self.noeuds.keys() or n2 not in self.noeuds.keys():
+        if n1 not in self.noeuds or n2 not in self.noeuds:
             return
+
+        if n1 == n2:
+            return
+
+        if n1 > n2:
+            n1, n2 = n2, n1
+
         if (n1, n2) not in self.arcs:
             self.arcs.append((n1, n2))
 
@@ -34,19 +37,40 @@ class Reseau:
         self.strat = strat
 
     def valider_reseau(self) -> bool:
-        # TODO
-        return False
+        if self.noeud_entree not in self.noeuds:
+            return False
+
+        noeuds_visites = []
+        a_visiter = [self.noeud_entree]
+
+        while a_visiter:
+            noeud = a_visiter.pop()
+
+            if noeud not in noeuds_visites:
+                noeuds_visites.append(noeud)
+
+                for n1, n2 in self.arcs:
+                    if n1 == noeud and n2 not in noeuds_visites:
+                        a_visiter.append(n2)
+                    elif n2 == noeud and n1 not in noeuds_visites:
+                        a_visiter.append(n1)
+
+        return len(noeuds_visites) == len(self.noeuds)
 
     def valider_distribution(self, t: Terrain) -> bool:
-        # TODO
-        return False
+        for client in t.get_clients():
+            if client not in self.noeuds.values():
+                return False
+
+        return True
 
     def configurer(self, t: Terrain):
         self.noeud_entree, self.noeuds, self.arcs  = self.strat.configurer(t)
 
     def afficher(self) -> None:
-        # TODO
-        pass
+        print("Noeuds :", self.noeuds)
+        print("Arcs :", self.arcs)
+        print("Noeud d'entrée :", self.noeud_entree)
 
     def afficher_avec_terrain(self, t: Terrain) -> None:
         for ligne, l in enumerate(t.cases):

@@ -8,16 +8,47 @@ from Terrain import Terrain, Case
 class TestReseau(unittest.TestCase):
 
     def test_definition_entree(self):
-        # TODO
-        self.fail()
+        r = Reseau()
+
+        r.ajouter_noeud(1, (0, 0))
+        r.definir_entree(1)
+
+        self.assertEqual(r.noeud_entree, 1)
+
+        r.definir_entree(2)
+
+        self.assertEqual(r.noeud_entree, -1)
 
     def test_ajout_noeud(self):
-        # TODO
-        self.fail()
+        r = Reseau()
+
+        r.ajouter_noeud(1, (2, 3))
+
+        self.assertEqual(r.noeuds[1], (2, 3))
+        self.assertEqual(len(r.noeuds), 1)
+
+        r.ajouter_noeud(1, (4, 5))
+
+        self.assertEqual(len(r.noeuds), 1)
+        self.assertEqual(r.noeuds[1], (2, 3))
 
     def test_ajout_arc(self):
-        # TODO
-        self.fail()
+        r = Reseau()
+
+        r.ajouter_noeud(1, (0, 0))
+        r.ajouter_noeud(2, (0, 1))
+
+        r.ajouter_arc(1, 2)
+
+        self.assertIn((1, 2), r.arcs)
+
+        r.ajouter_arc(2, 1)
+
+        self.assertEqual(len(r.arcs), 1)
+
+        r.ajouter_arc(1, 3)
+
+        self.assertEqual(len(r.arcs), 1)
 
     def test_validation_correcte(self):
         r = Reseau()
