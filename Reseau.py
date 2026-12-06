@@ -33,9 +33,33 @@ class Reseau:
     def set_strategie(self, strat: StrategieReseau):
         self.strat = strat
 
-    def valider_reseau(self) -> bool:
-        # TODO
-        return False
+    def valider_reseau(self) -> bool: 
+        # verifier que le noeud d'entrée existe
+        if self.noeud_entree not in self.noeuds:
+            return False
+        #initialisation de l'arc et des noeuds deja parcourus
+        file=[self.noeud_entree]
+        noeuds_parcourus=set()
+        #parcours du reseau
+        while file:
+            noeuds=file.pop(0)
+            if noeuds not in noeuds_parcourus:
+                noeuds_parcourus.add(noeuds)
+            #recherche des noeuds voisins
+                for n1, n2 in self.arcs:
+                    if n1==noeuds:
+                        noeuds_voisins=n2
+                    elif n2==noeuds_parcourus:
+                        noeuds_voisins=n1
+                    else:
+                        continue
+                    if noeuds_voisins not in noeuds_parcourus:
+                        file.append(noeuds_voisins)
+        #verifie si tous les noeud ont ete parcourus
+        return len(noeuds_parcourus)==len(self.noeuds)
+    
+
+      
 
     def valider_distribution(self, t: Terrain) -> bool:
         # TODO
