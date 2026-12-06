@@ -57,13 +57,26 @@ class Reseau:
                         file.append(noeuds_voisins)
         #verifie si tous les noeud ont ete parcourus
         return len(noeuds_parcourus)==len(self.noeuds)
-    
-
-      
+         
 
     def valider_distribution(self, t: Terrain) -> bool:
-        # TODO
-        return False
+        # Verifie si le reseau est valide
+        if not self.valider_reseau():
+            return False
+        #recuperation des coordonnée du client
+        coordonnee_clients=t.get_clients()
+        #recuperation des coordonnées des noeuds du reseau
+        coordonnee_noeud_reseau=self.noeuds.values()
+        #verifie que chaque client est desservi
+        for client_desservi in coordonnee_clients:
+            if client_desservi not in coordonnee_noeud_reseau:
+                return False
+        return True 
+            
+
+
+
+        
 
     def configurer(self, t: Terrain):
         self.noeud_entree, self.noeuds, self.arcs  = self.strat.configurer(t)
