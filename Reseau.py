@@ -82,8 +82,18 @@ class Reseau:
         self.noeud_entree, self.noeuds, self.arcs  = self.strat.configurer(t)
 
     def afficher(self) -> None:
-        # TODO
-        pass
+        print("     configuration du reseau    ")
+        print("noeud d'entrée: ", self.noeud_entree,"\n")
+        print("Noeuds: ")
+        for N, I in self.noeuds.items():
+            print(N,":",I,"\n") #permet d'afficher a la fois les clés et les identifiants
+        print("Arcs:")
+        for n1,n2 in self.arcs:
+            print(n1,"-->",n2)
+
+
+        
+        
 
     def afficher_avec_terrain(self, t: Terrain) -> None:
         for ligne, l in enumerate(t.cases):
