@@ -99,6 +99,18 @@ class AffichageGraphique:
                     -1
                 )
 
+                # Afficher l'identifiant du noeud
+                cv2.putText(
+                    image,
+                    str(identifiant),
+                    (x + 8, y - 8),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.4,
+                    (0, 0, 0),
+                    1,
+                    cv2.LINE_AA
+)
+
         # 3. Enregistrer l'image
         cv2.imwrite("terrain.png", image)
         print("Image du terrain et du réseau enregistrée dans terrain.png")
