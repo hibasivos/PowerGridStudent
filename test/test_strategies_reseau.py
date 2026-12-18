@@ -1,6 +1,6 @@
 
 import unittest
-import xmlrunner
+#import xmlrunner
 
 from Terrain import Terrain
 from Reseau import Reseau
@@ -26,5 +26,5 @@ class TestStrategiesReseau(unittest.TestCase):
         self.assertTrue(r.valider_distribution(t))
 
 if __name__ == "__main__":
-    unittest.main(testRunner=xmlrunner.XMLTestRunner(output="test-reports"))
+    unittest.main()#testRunner=xmlrunner.XMLTestRunner(output="test-reports"))
 
