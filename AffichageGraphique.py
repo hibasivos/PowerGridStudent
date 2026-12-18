@@ -2,7 +2,7 @@
 import numpy as np
 import cv2
 
-from Terrain import Terrain, Case
+from Terrain import Case
 
 
 class AffichageGraphique:
@@ -10,7 +10,7 @@ class AffichageGraphique:
     def __init__(self, taille_case=40):
         self.taille_case = taille_case
 
-    def afficher_terrain(self, terrain):
+    def afficher_terrain(self, terrain, reseau=None):
 
         hauteur = terrain.hauteur
         largeur = terrain.largeur
@@ -28,6 +28,7 @@ class AffichageGraphique:
             Case.CLIENT: (0, 0, 255)
         }
 
+        # 1. Dessiner le terrain
         for ligne in range(hauteur):
             for colonne in range(largeur):
 
@@ -56,5 +57,49 @@ class AffichageGraphique:
                     1
                 )
 
+        # 2. Dessiner les câbles et les nœuds
+        if reseau is not None:
+
+            # Dessiner les câbles
+            for n1, n2 in reseau.arcs:
+
+                ligne1, colonne1 = reseau.noeuds[n1]
+                ligne2, colonne2 = reseau.noeuds[n2]
+
+                x1 = colonne1 * self.taille_case + self.taille_case // 2
+                y1 = ligne1 * self.taille_case + self.taille_case // 2
+
+                x2 = colonne2 * self.taille_case + self.taille_case // 2
+                y2 = ligne2 * self.taille_case + self.taille_case // 2
+
+                cv2.line(
+                    image,
+                    (x1, y1),
+                    (x2, y2),
+                    (255, 0, 0),
+                    3
+                )
+
+            # Dessiner les nœuds
+            for identifiant, (ligne, colonne) in reseau.noeuds.items():
+
+                x = colonne * self.taille_case + self.taille_case // 2
+                y = ligne * self.taille_case + self.taille_case // 2
+
+                if identifiant == reseau.noeud_entree:
+                    couleur = (0, 255, 255)
+                else:
+                    couleur = (255, 165, 0)
+
+                cv2.circle(
+                    image,
+                    (x, y),
+                    7,
+                    couleur,
+                    -1
+                )
+
+        # 3. Enregistrer l'image
         cv2.imwrite("terrain.png", image)
-        print("Image du terrain enregistrée dans terrain.png")
+        print("Image du terrain et du réseau enregistrée dans terrain.png")
+
