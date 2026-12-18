@@ -75,9 +75,9 @@ class StrategieReseauManuelle(StrategieReseau):
                 ]
             for identifiants,coordonnees in noeuds.items():
                 L,C=coordonnees
-                for D_ligne,D_colonne in Directions:
-                    if(L+D_ligne,C+D_colonne)==nouvelle_case:
-                        voisins.append(identifiants)
+                #for D_ligne,D_colonne in Directions:
+                if abs(L-ligne)+abs(C-colonne)==1:
+                    voisins.append(identifiants)
             if not voisins:
                 print("la case doit etre voisine d'un noeud existant")
                 #continue
