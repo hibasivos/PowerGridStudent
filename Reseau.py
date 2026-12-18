@@ -72,11 +72,7 @@ class Reseau:
             if client_desservi not in coordonnee_noeud_reseau:
                 return False
         return True 
-            
-
-
-
-        
+                  
 
     def configurer(self, t: Terrain):
         self.noeud_entree, self.noeuds, self.arcs  = self.strat.configurer(t)
@@ -89,10 +85,7 @@ class Reseau:
             print(N,":",I,"\n") #permet d'afficher a la fois les clés et les identifiants
         print("Arcs:")
         for n1,n2 in self.arcs:
-            print(n1,"-->",n2)
-
-
-        
+            print(n1,"-->",n2)      
         
 
     def afficher_avec_terrain(self, t: Terrain) -> None:
