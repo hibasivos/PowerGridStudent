@@ -1,6 +1,6 @@
 
 import unittest
-import xmlrunner
+
 import tempfile
 import os
 
@@ -64,5 +64,5 @@ class TestTerrain(unittest.TestCase):
         self.assertEqual(t[1][2], Case.CLIENT)
 
 if __name__ == "__main__":
-    unittest.main(testRunner=xmlrunner.XMLTestRunner(output="test-reports"))
+    unittest.main()
 
