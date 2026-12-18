@@ -26,7 +26,7 @@ class TestReseau(unittest.TestCase):
         reseau.ajouter_noeud(0,(0,0))
         self.assertIn(0,reseau.noeuds)
         self.assertEqual(reseau.noeuds[0],(0,0))
-                #ajout d'un 2eme noeud 
+         #ajout d'un 2eme noeud 
         reseau.ajouter_noeud(1,(2,3))
         self.assertIn(1,reseau.noeuds)
         self.assertEqual(reseau.noeuds[1],(2,3))
@@ -36,8 +36,24 @@ class TestReseau(unittest.TestCase):
         self.assertNotIn(-1,reseau.noeuds)
 
     def test_ajout_arc(self):
-        # TODO
-        self.fail()
+        reseau=Reseau()
+        #ajout des noeud dans le reseau
+        reseau.ajouter_noeud(0,(0,0))
+        reseau.ajouter_noeud(1,(1,0))
+        reseau.ajouter_noeud(2,(2,0))
+
+        #ajout d'un premier arc
+        reseau.ajouter_arc(0,1)
+        self.assertIn((0,1),reseau.arcs)
+        #verifie que l'ordre est toujours croissant
+        reseau.ajouter_arc(2,1)
+        self.assertIn((1,2),reseau.arcs)
+         # Vérifier qu'un arc ne peut pas être ajouté deux fois
+        reseau.ajouter_arc(0,1)
+        self.assertEqual(reseau.arcs.count((0,1)),1)
+       # Vérifier qu'un arc avec un noeud inexistant est refusé
+        reseau.ajouter_arc(0,5)
+        self.assertNotIn((0,5),reseau.arcs)       
 
     def test_validation_correcte(self):
         r = Reseau()
