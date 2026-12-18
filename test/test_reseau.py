@@ -21,8 +21,19 @@ class TestReseau(unittest.TestCase):
         
 
     def test_ajout_noeud(self):
-        # TODO
-        self.fail()
+        reseau=Reseau()
+        #ajout des noeud dans le reseau
+        reseau.ajouter_noeud(0,(0,0))
+        self.assertIn(0,reseau.noeuds)
+        self.assertEqual(reseau.noeuds[0],(0,0))
+                #ajout d'un 2eme noeud 
+        reseau.ajouter_noeud(1,(2,3))
+        self.assertIn(1,reseau.noeuds)
+        self.assertEqual(reseau.noeuds[1],(2,3))
+        #essayer d'ajouter un noeud avec un identifiant negatif
+        reseau.ajouter_noeud(-1,(4,5))
+        #verifier qu il n a pas ete ajouter
+        self.assertNotIn(-1,reseau.noeuds)
 
     def test_ajout_arc(self):
         # TODO
